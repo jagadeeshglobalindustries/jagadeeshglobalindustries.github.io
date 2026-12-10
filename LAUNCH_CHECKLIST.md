@@ -77,10 +77,10 @@ Update footer resource links to point to real pages.
 Update `app/layout.tsx` with comprehensive metadata:
 ```typescript
 export const metadata: Metadata = {
-  title: "JGIX | Jagadeesh Global Industries - Premium Parent Company",
+  title: "JGIX | Automation, Websites & AI Solutions",
   description: "The premier parent company powering a diverse portfolio of innovative software companies.",
   openGraph: {
-    title: "JGIX | Jagadeesh Global Industries",
+    title: "JGIX | Automation, Websites & AI Solutions",
     description: "Driving global digital transformation through strategic investments.",
     url: "https://jgix.global",
     siteName: "JGIX",
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JGIX | Jagadeesh Global Industries",
+    title: "JGIX | Automation, Websites & AI Solutions",
     description: "The premier parent company powering innovative software companies.",
     images: ["/twitter-image.jpg"], // Create this image
   },

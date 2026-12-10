@@ -70,7 +70,7 @@ export function Footer() {
         <div className="divider-luxury my-8"></div>
 
         <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-slate-500 text-sm font-light">© {new Date().getFullYear()} Jagadeesh Global Industries. All rights reserved.</p>
+          <p className="text-slate-500 text-sm font-light">© {new Date().getFullYear()} JGIX. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <a href="#services" className="footer-link text-slate-500 text-sm transition-all duration-300 font-light">Services</a>
             <a href="#work" className="footer-link text-slate-500 text-sm transition-all duration-300 font-light">Work</a>

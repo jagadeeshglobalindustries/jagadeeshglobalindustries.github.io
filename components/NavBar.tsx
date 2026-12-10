@@ -40,7 +40,7 @@ export function NavBar({ scrolled, mobileMenuOpen, setMobileMenuOpen }: NavBarPr
               <div className="text-xl font-display font-bold bg-gradient-to-r from-amber-200 to-amber-100 bg-clip-text text-transparent">
                 JGIX
               </div>
-              <div className="text-xs text-amber-300/60 font-light">Premium Ventures</div>
+              <div className="text-xs text-amber-300/60 font-light">Digital Services</div>
             </div>
           </motion.div>
 

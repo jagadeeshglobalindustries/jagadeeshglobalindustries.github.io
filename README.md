@@ -1,6 +1,6 @@
 # JGIX Website
 
-Official website for **JGIX (Jagadeesh Global Industries)** — practical digital services for businesses.
+Official website for **JGIX** — practical digital services for businesses.
 
 ## Services
 - Python automation (data scraping, Excel/email automation, bots)
