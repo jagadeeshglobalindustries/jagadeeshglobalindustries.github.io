@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://jgix.global/sitemap.xml
+Sitemap: https://jagadeeshglobalindustries.github.io/sitemap.xml

@@ -70,7 +70,7 @@ export const navLinks = [
 export const heroTitle = 'JGIX';
 export const heroHeadline = 'Build. Automate. Scale.';
 export const heroCopy =
-  'JGIX delivers practical digital solutions for real businesses—from Python automation and websites to API integrations, AI chatbots, and WordPress support.';
+  'JGIX (Jagadeesh Global Industries) delivers practical digital solutions for real businesses—from Python automation and websites to API integrations, AI chatbots, and WordPress support.';
 
 export const heroHighlights = [
   {

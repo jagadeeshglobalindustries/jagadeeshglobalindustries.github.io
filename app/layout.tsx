@@ -10,14 +10,25 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "JGIX | Automation, Websites & AI Solutions",
-  description: "JGIX builds practical digital solutions: Python automation, website development, bug fixing, API integration, database setup, AI chatbots, WordPress, and basic Web3 services.",
-  metadataBase: new URL('https://jgix.global'),
+  title: "JGIX | Jagadeesh Global Industries — Automation, Websites & AI Solutions",
+  description: "JGIX, also known as Jagadeesh Global Industries, builds practical digital solutions: Python automation, website development, bug fixing, API integration, database setup, AI chatbots, WordPress, and basic Web3 services.",
+  metadataBase: new URL('https://jagadeeshglobalindustries.github.io'),
+  alternates: {
+    canonical: '/',
+  },
+  keywords: [
+    "JGIX",
+    "Jagadeesh Global Industries",
+    "Python automation",
+    "website development",
+    "AI chatbot development",
+    "API integration",
+  ],
   openGraph: {
-    title: "JGIX | Automation, Websites & AI Solutions",
-    description: "Practical digital solutions for real businesses—automation, websites, integrations, AI chatbots, WordPress, and basic Web3 services.",
-    url: "https://jgix.global",
-    siteName: "JGIX",
+    title: "JGIX | Jagadeesh Global Industries",
+    description: "JGIX delivers practical automation, website, API, AI chatbot, WordPress, and Web3 solutions for real businesses.",
+    url: "https://jagadeeshglobalindustries.github.io",
+    siteName: "JGIX - Jagadeesh Global Industries",
     images: [
       {
         url: "/230720207.png",
@@ -31,8 +42,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JGIX | Automation, Websites & AI Solutions",
-    description: "Python automation, websites, API integrations, AI chatbots, WordPress, and basic Web3 services.",
+    title: "JGIX | Jagadeesh Global Industries",
+    description: "Python automation, website development, API integrations, AI chatbots, WordPress, and basic Web3 services.",
     images: ["/230720207.png"],
   },
 };
@@ -42,9 +53,25 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "JGIX",
+    alternateName: "Jagadeesh Global Industries",
+    url: "https://jagadeeshglobalindustries.github.io",
+    logo: "https://jagadeeshglobalindustries.github.io/230720207.png",
+    description: "JGIX, also known as Jagadeesh Global Industries, provides Python automation, website development, API integration, database setup, AI chatbot, WordPress, and Web3 services.",
+    email: "official.jgix@gmail.com",
+    areaServed: "Worldwide",
+  };
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} ${playfair.variable} bg-slate-950 text-white overflow-x-hidden font-inter`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <div className="relative min-h-screen page-shell">
           <div className="absolute inset-0 pointer-events-none luxury-glow-gradient" />
           <div className="absolute inset-0 pointer-events-none bg-grid opacity-20" />
