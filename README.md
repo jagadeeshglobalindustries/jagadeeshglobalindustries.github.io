@@ -19,6 +19,7 @@ client projects, launches, or company credentials.
 - Bug fixing and debugging
 - Android application development
 - WordPress development
+- Web3 development
 - Technical consulting
 
 ## Technology

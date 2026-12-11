@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Bot,
+  Blocks,
   Bug,
   Code2,
   Database,
@@ -132,6 +133,13 @@ export const services: Service[] = [
     problem: 'You need a clearer technical path before committing to a build.',
     deliverable: 'A focused consultation with recommendations and next steps.',
     icon: Lightbulb,
+  },
+  {
+    title: 'Web3 Development',
+    description: 'Build practical Web3 interfaces and integrations, including wallet connections and basic blockchain interactions.',
+    problem: 'Your website or application needs to connect securely with blockchain wallets or web3 services.',
+    deliverable: 'A scoped wallet or Web3 integration, testing notes and source-code handover.',
+    icon: Blocks,
   },
 ];
 

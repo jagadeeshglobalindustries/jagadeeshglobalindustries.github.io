@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "software development",
     "Python automation",
     "Android application development",
+    "Web3 development",
     "technical consulting",
   ],
   icons: {

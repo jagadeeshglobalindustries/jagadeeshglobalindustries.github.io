@@ -6,6 +6,7 @@ const serviceLinks = [
   'Software Development',
   'Python Automation',
   'AI Chatbot Development',
+  'Web3 Development',
   'Technical Consulting',
 ];
 
