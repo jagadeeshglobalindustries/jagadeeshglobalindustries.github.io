@@ -1,36 +1,22 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 export function CtaSection() {
   return (
-    <section className="py-24 sm:py-28 bg-royal-950 bg-royal-sheen relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-royal-500/10 via-luxury-500/10 to-gold-400/10 blur-3xl pulse-cta" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-5xl md:text-6xl font-display font-bold mb-8">
-            Need a Reliable <span className="gradient-text">Tech Partner</span>?
-          </h2>
-          <p className="text-slate-300 text-xl max-w-2xl mx-auto mb-12 leading-relaxed font-light">
-            From automation scripts to websites, integrations, and chatbot setup, JGIX helps you ship faster and solve real business problems.
-          </p>
-          <motion.a
-            href="#contact"
-            className="btn-luxury btn-sparkle inline-block"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Get a Free Quote
-            <ArrowRight className="inline ml-2 w-5 h-5" />
-          </motion.a>
-        </motion.div>
+    <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
+      <div className="absolute inset-0 luxury-glow-gradient pointer-events-none" />
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">Have a project in mind?</p>
+        <h2 className="mt-5 text-4xl font-semibold leading-tight text-white sm:text-5xl">
+          Let&apos;s make the next step <span className="gradient-text">clear.</span>
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+          Tell us what is slowing your business down or what you want to build. We&apos;ll start by understanding
+          the requirements and agreeing on a practical scope.
+        </p>
+        <a href="#contact" className="btn-luxury mt-8 inline-flex items-center gap-2">
+          Start a Project
+          <ArrowRight aria-hidden="true" className="h-5 w-5" />
+        </a>
       </div>
     </section>
   );

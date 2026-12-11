@@ -1,311 +1,194 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  Crown,
+  Bot,
+  Bug,
+  Code2,
+  Database,
+  Globe2,
+  Layers3,
   Lightbulb,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  Mail,
-  MapPin,
-  Phone,
-  Twitter,
-  Linkedin,
-  Github,
+  Link2,
+  Smartphone,
+  Wrench,
 } from 'lucide-react';
-
-export type WorkItem = {
-  name: string;
-  description: string;
-  category: string;
-  color: string;
-  icon: string;
-  href: string;
-  outcome: string;
-};
-
-export type CoreValue = {
-  title: string;
-  icon: LucideIcon;
-  description: string;
-};
-
-export type ContactMethod = {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-};
-
-export type FooterLinkItem = {
-  label: string;
-  href: string;
-  external?: boolean;
-};
-
-export type FooterLinkGroup = {
-  title: string;
-  items: FooterLinkItem[];
-};
 
 export type Service = {
   title: string;
   description: string;
-  icon: string;
-  points: string[];
+  problem: string;
+  deliverable: string;
+  icon: LucideIcon;
 };
 
-export type FormData = {
+export type InquiryFormData = {
   name: string;
   email: string;
-  message: string;
+  organization: string;
+  service: string;
+  description: string;
+  budget: string;
 };
 
 export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Values', href: '#values' },
+  { label: 'Products', href: '#products' },
+  { label: 'Process', href: '#process' },
+  { label: 'Portfolio', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const heroTitle = 'JGIX';
-export const heroHeadline = 'Build. Automate. Scale.';
+export const heroHeadline = 'Technology That Moves Businesses Forward.';
 export const heroCopy =
-  'JGIX (Jagadeesh Global Industries) delivers practical digital solutions for real businesses—from Python automation and websites to API integrations, AI chatbots, and WordPress support.';
+  'We help businesses and startups build digital solutions, automate operations and turn ideas into reliable technology.';
 
-export const heroHighlights = [
+export const operatingModel = [
   {
-    title: 'Automation First',
-    description: 'Save hours with scripts and workflows that handle repetitive work.',
+    title: 'Service-first',
+    description: 'Client projects are our near-term focus.',
   },
   {
-    title: 'Fast Delivery',
-    description: 'Clean, reliable builds focused on solving the problem quickly.',
+    title: 'Founder-led',
+    description: 'Direct communication from the first conversation.',
   },
   {
-    title: 'Practical Support',
-    description: 'From setup to fixes, get hands-on help that keeps things running.',
+    title: 'Remote',
+    description: 'Working online with clients across regions.',
   },
-];
-
-export const stats = [
-  { value: '8+', label: 'Core Services', icon: '🧰' },
-  { value: '24-72h', label: 'Typical Turnaround', icon: '⚡' },
-  { value: '100%', label: 'Custom Solutions', icon: '🎯' },
-  { value: 'End-to-End', label: 'Build to Support', icon: '🤝' },
+  {
+    title: 'Products alongside',
+    description: 'Building our own useful technology over time.',
+  },
 ];
 
 export const services: Service[] = [
   {
-    title: 'Python Automation',
-    description: 'Automation solutions that save time and reduce manual work for growing businesses.',
-    icon: '🐍',
-    points: ['Data scraping scripts', 'Excel automation', 'Email automation', 'Simple bots'],
-  },
-  {
     title: 'Website Development',
-    description: 'Modern, responsive websites built to launch fast and represent your business professionally.',
-    icon: '🌐',
-    points: ['Portfolio websites', 'Business landing pages', 'Simple e-commerce sites', 'Fast deployment & hosting setup'],
+    description: 'Responsive business, landing and portfolio websites designed around clear customer journeys.',
+    problem: 'Your business needs a credible, easy-to-use presence on the web.',
+    deliverable: 'A responsive website, source files and deployment handover.',
+    icon: Globe2,
   },
   {
-    title: 'Bug Fixing & Code Debugging',
-    description: 'Quick diagnosis and fixes for errors so your product keeps running smoothly.',
-    icon: '🛠️',
-    points: ['Small bug fixes', 'Error troubleshooting', 'Performance issue checks', 'Code cleanup'],
+    title: 'Software Development',
+    description: 'Purpose-built web software and application features, scoped to the needs of your business.',
+    problem: 'Off-the-shelf tools do not fit an important part of your workflow.',
+    deliverable: 'An agreed application feature or software release with source handover.',
+    icon: Code2,
   },
   {
-    title: 'API Integration',
-    description: 'Connect your product with the tools and platforms your business depends on.',
-    icon: '🔌',
-    points: ['Payment gateway integration', 'Third-party API setup', 'AI API integration (chatbots, assistants)'],
+    title: 'Python Automation',
+    description: 'Small scripts and workflows to reduce repetitive file, spreadsheet and data tasks.',
+    problem: 'People spend time repeating predictable manual work.',
+    deliverable: 'A documented automation script and setup instructions.',
+    icon: Layers3,
   },
   {
-    title: 'Database Setup & Optimization',
-    description: 'Reliable data foundations that keep your applications organized and scalable.',
-    icon: '🗄️',
-    points: ['MySQL, PostgreSQL, MongoDB setup', 'Schema & data organization', 'Basic optimization and cleanup'],
+    title: 'AI Chatbot Development',
+    description: 'Focused chatbot experiences for frequently asked questions and defined support flows.',
+    problem: 'Customers need help finding answers to common questions.',
+    deliverable: 'A scoped chatbot flow with integration and handover notes.',
+    icon: Bot,
   },
   {
-    title: 'AI Chatbot Setup',
-    description: 'Practical chatbot solutions to handle customer questions and automate support.',
-    icon: '🤖',
-    points: ['Dialogflow setup', 'Botpress setup', 'Custom FAQ/chat flows', 'Website integration'],
+    title: 'API Development and Integration',
+    description: 'Connect services or expose application data through clearly scoped APIs.',
+    problem: 'Your tools or systems do not exchange the information they need.',
+    deliverable: 'An API endpoint or integration with setup and usage notes.',
+    icon: Link2,
   },
   {
-    title: 'WordPress Setup & Fixes',
-    description: 'Launch and maintain WordPress sites with the right setup, fixes, and improvements.',
-    icon: '🧩',
-    points: ['Theme installation', 'Error fixes', 'Plugin setup', 'Speed improvements'],
+    title: 'Database Design and Optimization',
+    description: 'Organize application data with practical schema design and targeted performance improvements.',
+    problem: 'Data is difficult to manage, query or use reliably.',
+    deliverable: 'A database schema review or agreed improvements with documentation.',
+    icon: Database,
   },
   {
-    title: 'Basic Web3 Services',
-    description: 'Foundational Web3 features for websites and apps, from wallet connections to simple smart contract integrations.',
-    icon: '⛓️',
-    points: ['Wallet connect (MetaMask & Web3 wallets)', 'Basic smart contract deployment', 'Token/NFT showcase landing pages', 'Web3.js / Ethers.js integration'],
-  },
-];
-
-export const works: WorkItem[] = [
-  {
-    name: 'Lead Scraping & Excel Reports',
-    description: 'Automated data collection and clean Excel reporting to replace repetitive manual research.',
-    category: 'Automation',
-    color: 'from-emerald-500 to-teal-600',
-    icon: '📊',
-    href: '#contact',
-    outcome: 'Saves hours of manual work',
+    title: 'Bug Fixing and Debugging',
+    description: 'Investigate reported software issues and make focused, testable fixes.',
+    problem: 'An error or unexpected behavior is blocking your team or customers.',
+    deliverable: 'A diagnosis, code fix and summary of the change.',
+    icon: Bug,
   },
   {
-    name: 'Email & Task Automation Bots',
-    description: 'Simple Python bots that handle routine emails, file tasks, and scheduled workflows.',
-    category: 'Automation',
-    color: 'from-green-500 to-emerald-600',
-    icon: '⚙️',
-    href: '#contact',
-    outcome: 'Faster, consistent operations',
+    title: 'Android Application Development',
+    description: 'Build Android app experiences around a defined set of user needs and core features.',
+    problem: 'Your customers need a mobile experience beyond a website.',
+    deliverable: 'An agreed Android app build and source-code handover.',
+    icon: Smartphone,
   },
   {
-    name: 'Business Landing Pages',
-    description: 'Conversion-focused landing pages for services and products, built to load fast and look professional.',
-    category: 'Web',
-    color: 'from-blue-500 to-cyan-600',
-    icon: '🖥️',
-    href: '#contact',
-    outcome: 'Launch-ready web presence',
+    title: 'WordPress Development',
+    description: 'Set up, customize and troubleshoot WordPress sites, themes and plugins.',
+    problem: 'Your WordPress site needs a better setup or a specific fix.',
+    deliverable: 'A configured or updated WordPress site with change notes.',
+    icon: Wrench,
   },
   {
-    name: 'Portfolio & E-commerce Sites',
-    description: 'Responsive portfolio and simple e-commerce websites with clean UI and easy deployment.',
-    category: 'Web',
-    color: 'from-cyan-500 to-blue-600',
-    icon: '🛒',
-    href: '#contact',
-    outcome: 'Sell and showcase online',
-  },
-  {
-    name: 'Bug Fixes & Debugging',
-    description: 'Targeted troubleshooting to fix errors, improve stability, and clean up problematic code.',
-    category: 'Support',
-    color: 'from-amber-500 to-orange-600',
-    icon: '🧪',
-    href: '#contact',
-    outcome: 'Stable, reliable apps',
-  },
-  {
-    name: 'Payment & API Integrations',
-    description: 'Secure third-party and payment gateway integrations, including AI API connections.',
-    category: 'Integration',
-    color: 'from-purple-500 to-violet-600',
-    icon: '🔗',
-    href: '#contact',
-    outcome: 'Connected business tools',
-  },
-  {
-    name: 'AI Chatbot Setup',
-    description: 'Dialogflow/Botpress chatbot flows integrated into websites to answer FAQs and capture leads.',
-    category: 'AI',
-    color: 'from-pink-500 to-rose-600',
-    icon: '💬',
-    href: '#contact',
-    outcome: '24/7 customer responses',
-  },
-  {
-    name: 'WordPress & Database Setup',
-    description: 'WordPress theme/plugin fixes, speed improvements, and organized MySQL/PostgreSQL/MongoDB setups.',
-    category: 'Support',
-    color: 'from-slate-500 to-slate-700',
-    icon: '🗃️',
-    href: '#contact',
-    outcome: 'Solid site & data foundation',
-  },
-  {
-    name: 'Wallet Connect Integration',
-    description: 'Connect web apps to crypto wallets for authentication and basic blockchain interactions.',
-    category: 'Web3',
-    color: 'from-violet-500 to-indigo-600',
-    icon: '👛',
-    href: '#contact',
-    outcome: 'Seamless wallet onboarding',
-  },
-  {
-    name: 'Smart Contract & dApp Basics',
-    description: 'Basic smart contract deployment and simple dApp interfaces for tokens, NFTs, or utility flows.',
-    category: 'Web3',
-    color: 'from-fuchsia-500 to-purple-600',
-    icon: '📜',
-    href: '#contact',
-    outcome: 'Launch-ready Web3 basics',
-  },
-];
-
-export const workCategories = ['Automation', 'Web', 'Integration', 'AI', 'Web3', 'Support'];
-
-export const aboutHighlights = [
-  'Practical, business-focused solutions',
-  'Fast communication and delivery',
-  'Clean, maintainable implementation',
-  'Support from setup to fixes',
-];
-
-export const aboutStats = [
-  { number: '8+', label: 'Core Services', emoji: '🧰' },
-  { number: '24-72h', label: 'Typical Turnaround', emoji: '⚡' },
-  { number: '100%', label: 'Tailored Work', emoji: '🎯' },
-  { number: 'E2E', label: 'Build & Support', emoji: '🤝' },
-];
-
-export const coreValues: CoreValue[] = [
-  {
-    title: 'Innovation',
+    title: 'Technical Consulting',
+    description: 'Get practical guidance on implementation choices, technical requirements and project scope.',
+    problem: 'You need a clearer technical path before committing to a build.',
+    deliverable: 'A focused consultation with recommendations and next steps.',
     icon: Lightbulb,
-    description: 'Smart solutions that solve real problems',
-  },
-  {
-    title: 'Integrity',
-    icon: ShieldCheck,
-    description: 'Honest communication and dependable delivery',
-  },
-  {
-    title: 'Excellence',
-    icon: Sparkles,
-    description: 'Quality work with attention to detail',
-  },
-  {
-    title: 'Impact',
-    icon: Target,
-    description: 'Results that save time and grow your business',
   },
 ];
 
-export const contactMethods: ContactMethod[] = [
-  { icon: Mail, label: 'Email', value: 'official.jgix@gmail.com' },
-  { icon: MapPin, label: 'Location', value: 'India (Serving clients worldwide)' },
-  { icon: Phone, label: 'Availability', value: 'Mon–Sat, 9:00 AM – 7:00 PM IST' },
-];
-
-export const footerGroups: FooterLinkGroup[] = [
+export const workPrinciples = [
   {
-    title: 'Company',
-    items: [
-      { label: 'About', href: '#about' },
-      { label: 'Services', href: '#services' },
-      { label: 'Work', href: '#work' },
-      { label: 'Contact', href: '#contact' },
-    ],
+    title: 'Clear scope',
+    description: 'Agree on the requirements, boundaries and deliverables before development begins.',
   },
   {
-    title: 'Services',
-    items: [
-      { label: 'Python Automation', href: '#services' },
-      { label: 'Website Development', href: '#services' },
-      { label: 'API Integration', href: '#services' },
-      { label: 'AI Chatbot Setup', href: '#services' },
-    ],
+    title: 'Honest communication',
+    description: 'Discuss trade-offs, progress and risks directly throughout the work.',
+  },
+  {
+    title: 'Maintainable delivery',
+    description: 'Favor understandable implementations and useful handover notes.',
+  },
+  {
+    title: 'Quality checks',
+    description: 'Review the agreed work before delivery and address reported issues within scope.',
   },
 ];
 
-export const socialLinks = [
-  { icon: Twitter, href: 'https://twitter.com/jgix_global', label: 'Twitter' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/company/jgix-global/', label: 'LinkedIn' },
-  { icon: Github, href: 'https://github.com/jgix-global', label: 'GitHub' },
+export const productDirections = [
+  'SaaS platforms',
+  'Mobile applications',
+  'Web applications',
+  'Automation tools',
+  'AI-powered solutions',
+  'Other useful digital products',
 ];
+
+export const deliverySteps = [
+  {
+    title: 'Send an enquiry',
+    description: 'Share your goal, current challenge and any useful context.',
+  },
+  {
+    title: 'Understand requirements',
+    description: 'We clarify users, needs, constraints and what success should look like.',
+  },
+  {
+    title: 'Agree on the scope',
+    description: 'Confirm deliverables, timeline and quotation before work starts.',
+  },
+  {
+    title: 'Develop',
+    description: 'Build the agreed solution and share progress at suitable checkpoints.',
+  },
+  {
+    title: 'Test and review',
+    description: 'Check the work against the agreed requirements and resolve findings.',
+  },
+  {
+    title: 'Deliver and support',
+    description: 'Hand over the work and discuss any follow-up support needed.',
+  },
+];
+
+export const contactEmail = 'official.jgix@gmail.com';
+export const siteUrl = 'https://jagadeeshglobalindustries.github.io';

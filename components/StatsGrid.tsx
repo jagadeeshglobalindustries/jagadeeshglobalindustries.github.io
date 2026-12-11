@@ -1,31 +1,26 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { stats } from '@/lib/siteData';
+import { operatingModel } from '@/lib/siteData';
 
 export function StatsGrid() {
   return (
-    <motion.section
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-    >
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-        {stats.map((item, index) => (
+    <section aria-label="JGIX operating model" className="relative z-10 mx-auto -mt-2 max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {operatingModel.map((item, index) => (
           <motion.div
-            key={item.label}
-            className="text-center stat-shimmer"
-            whileHover={{ y: -5 }}
-            transition={{ type: 'spring', stiffness: 180, damping: 14 }}
+            key={item.title}
+            className="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-5"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: index * 0.06 }}
           >
-            <div className="text-4xl mb-3 stat-icon-shimmer">{item.icon}</div>
-            <div className="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">{item.value}</div>
-            <div className="text-slate-400 text-sm font-light uppercase tracking-wide">{item.label}</div>
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-amber-300">{item.title}</h2>
+            <p className="text-sm leading-relaxed text-slate-300">{item.description}</p>
           </motion.div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

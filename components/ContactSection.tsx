@@ -1,131 +1,184 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import type { ContactMethod, FormData } from '@/lib/siteData';
-import { contactMethods } from '@/lib/siteData';
+import { Globe2, Mail } from 'lucide-react';
+import type { InquiryFormData } from '@/lib/siteData';
+import { contactEmail, services, siteUrl } from '@/lib/siteData';
 
 interface ContactSectionProps {
-  formData: FormData;
-  onChange: (field: keyof FormData, value: string) => void;
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => Promise<void>;
-  status: {
-    status: 'idle' | 'pending' | 'success' | 'error';
-    message: string;
-  };
+  formData: InquiryFormData;
+  onChange: (field: keyof InquiryFormData, value: string) => void;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  statusMessage: string;
 }
 
-export function ContactSection({ formData, onChange, onSubmit, status }: ContactSectionProps) {
+const fieldClassName =
+  'w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 focus:border-amber-300 focus:outline-none';
+
+export function ContactSection({ formData, onChange, onSubmit, statusMessage }: ContactSectionProps) {
   return (
-    <section id="contact" className="py-24 sm:py-28 bg-slate-950 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 items-start">
-          <motion.div
-            className="fade-in-section"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="badge-luxury">Get In Touch</span>
-            <h2 className="text-5xl md:text-6xl font-display font-bold mt-6 mb-8">
-              Let&apos;s <span className="gradient-text">Connect</span>
-            </h2>
-            <p className="text-slate-300 text-lg leading-relaxed mb-12 font-light">
-              Need automation, a website, a fix, or an integration? Tell us what you’re building and we’ll get back with a practical plan.
-            </p>
-            <div className="space-y-8">
-              {contactMethods.map((contact: ContactMethod, i) => {
-                const Icon = contact.icon;
-                return (
-                  <motion.div
-                    key={contact.label}
-                    className="flex items-start gap-4"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <div className="w-12 h-12 bg-gradient-to-br from-amber-400/20 to-amber-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-6 h-6 text-amber-300" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400 uppercase tracking-wider font-semibold">{contact.label}</p>
-                      <p className="text-white font-light mt-1">{contact.value}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
+    <section id="contact" className="relative bg-slate-900 py-24 sm:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <span className="badge-luxury">Contact JGIX</span>
+          <h2 className="mt-6 text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            Tell us what you&apos;re <span className="gradient-text">working on.</span>
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300">
+            Share the challenge, the outcome you need and any timing or technical context. We&apos;ll review the
+            requirements and discuss a suitable next step.
+          </p>
+          <div className="mt-9 space-y-5">
+            <a href={`mailto:${contactEmail}`} className="flex items-start gap-4 text-slate-200 hover:text-amber-200">
+              <Mail aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-amber-300" />
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">Email</span>
+                <span className="mt-1 block">{contactEmail}</span>
+              </span>
+            </a>
+            <a href={siteUrl} className="flex items-start gap-4 text-slate-200 hover:text-amber-200">
+              <Globe2 aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-amber-300" />
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">Website</span>
+                <span className="mt-1 block break-all">{siteUrl}</span>
+              </span>
+            </a>
+          </div>
+        </motion.div>
 
-          <motion.div
-            className="fade-in-section"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <form onSubmit={onSubmit} className="premium-panel p-6 sm:p-8 lg:p-10">
-              <div className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold mb-3 uppercase tracking-wider text-slate-200">Full Name</label>
-                  <input
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) => onChange('name', e.target.value)}
-                    className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-5 py-3 focus:outline-none focus:border-amber-400/50 focus:bg-slate-800 transition-all text-white placeholder-slate-500"
-                    placeholder="Enter your name"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold mb-3 uppercase tracking-wider text-slate-200">Email Address</label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => onChange('email', e.target.value)}
-                    className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-5 py-3 focus:outline-none focus:border-amber-400/50 focus:bg-slate-800 transition-all text-white placeholder-slate-500"
-                    placeholder="your@company.com"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold mb-3 uppercase tracking-wider text-slate-200">Message</label>
-                  <textarea
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) => onChange('message', e.target.value)}
-                    className="w-full bg-slate-800/50 border border-slate-700/50 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 focus:outline-none focus:border-amber-400/50 focus:bg-slate-800 transition-all resize-none text-white placeholder-slate-500"
-                    placeholder="Tell us about your vision..."
-                    required
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  className="w-full btn-luxury btn-sparkle btn-hero-glow"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  disabled={status.status === 'pending'}
-                >
-                  {status.status === 'pending' ? 'Sending...' : 'Send Inquiry'}
-                </motion.button>
-
-                {status.message && (
-                  <p
-                    role="status"
-                    aria-live="polite"
-                    className={`text-sm mt-3 ${
-                      status.status === 'success' ? 'text-emerald-300' : 'text-rose-300'
-                    }`}
-                  >
-                    {status.message}
-                  </p>
-                )}
+        <motion.div
+          className="premium-panel p-6 sm:p-8"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <p className="mb-6 text-sm leading-relaxed text-slate-300">
+            This static website does not send form data to a server. Submitting prepares an email draft in your
+            email app; review it and press Send. If no email app opens, email us directly using the address shown.
+          </p>
+          <form onSubmit={onSubmit}>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-slate-200">
+                  Full name <span aria-hidden="true" className="text-amber-300">*</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={(event) => onChange('name', event.target.value)}
+                  className={fieldClassName}
+                  placeholder="Your name"
+                  minLength={2}
+                  maxLength={120}
+                  required
+                />
               </div>
-            </form>
-          </motion.div>
-        </div>
+              <div>
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-slate-200">
+                  Email address <span aria-hidden="true" className="text-amber-300">*</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={(event) => onChange('email', event.target.value)}
+                  className={fieldClassName}
+                  placeholder="you@example.com"
+                  maxLength={254}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-organization" className="mb-2 block text-sm font-medium text-slate-200">
+                  Company or organization <span className="text-slate-500">(optional)</span>
+                </label>
+                <input
+                  id="contact-organization"
+                  name="organization"
+                  type="text"
+                  autoComplete="organization"
+                  value={formData.organization}
+                  onChange={(event) => onChange('organization', event.target.value)}
+                  className={fieldClassName}
+                  placeholder="Organization name"
+                  maxLength={160}
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-service" className="mb-2 block text-sm font-medium text-slate-200">
+                  Service required <span aria-hidden="true" className="text-amber-300">*</span>
+                </label>
+                <select
+                  id="contact-service"
+                  name="service"
+                  value={formData.service}
+                  onChange={(event) => onChange('service', event.target.value)}
+                  className={fieldClassName}
+                  required
+                >
+                  <option value="" disabled>Select a service</option>
+                  {services.map((service) => (
+                    <option key={service.title} value={service.title}>{service.title}</option>
+                  ))}
+                  <option value="Other / not sure">Other / not sure</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="contact-description" className="mb-2 block text-sm font-medium text-slate-200">
+                  Project description <span aria-hidden="true" className="text-amber-300">*</span>
+                </label>
+                <textarea
+                  id="contact-description"
+                  name="description"
+                  rows={5}
+                  value={formData.description}
+                  onChange={(event) => onChange('description', event.target.value)}
+                  className={`${fieldClassName} resize-y`}
+                  placeholder="What are you trying to achieve? Include any requirements or constraints."
+                  minLength={10}
+                  maxLength={4000}
+                  required
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="contact-budget" className="mb-2 block text-sm font-medium text-slate-200">
+                  Budget <span className="text-slate-500">(optional)</span>
+                </label>
+                <select
+                  id="contact-budget"
+                  name="budget"
+                  value={formData.budget}
+                  onChange={(event) => onChange('budget', event.target.value)}
+                  className={fieldClassName}
+                >
+                  <option value="">Prefer not to say</option>
+                  <option value="Under USD 1,000">Under USD 1,000</option>
+                  <option value="USD 1,000–5,000">USD 1,000–5,000</option>
+                  <option value="Over USD 5,000">Over USD 5,000</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" className="btn-luxury mt-6 w-full">
+              Prepare Email Draft
+            </button>
+            {statusMessage && (
+              <p role="status" aria-live="polite" className="mt-4 text-sm leading-relaxed text-amber-100">
+                {statusMessage}
+              </p>
+            )}
+          </form>
+        </motion.div>
       </div>
     </section>
   );

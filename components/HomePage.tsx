@@ -1,35 +1,36 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { NavBar } from '@/components/NavBar';
 import { HeroSection } from '@/components/HeroSection';
 import { StatsGrid } from '@/components/StatsGrid';
 import { AboutSection } from '@/components/AboutSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { CoreValuesSection } from '@/components/CoreValuesSection';
+import { ProductsSection } from '@/components/ProductsSection';
 import { WorkSection } from '@/components/WorkSection';
+import { ProcessSection } from '@/components/ProcessSection';
 import { CtaSection } from '@/components/CtaSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
-import type { FormData } from '@/lib/siteData';
+import type { InquiryFormData } from '@/lib/siteData';
+import { contactEmail } from '@/lib/siteData';
 
-const initialFormData: FormData = {
+const initialFormData: InquiryFormData = {
   name: '',
   email: '',
-  message: '',
-};
-
-type FormStatus = {
-  status: 'idle' | 'pending' | 'success' | 'error';
-  message: string;
+  organization: '',
+  service: '',
+  description: '',
+  budget: '',
 };
 
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [formData, setFormData] = useState<FormData>(initialFormData);
-  const [formStatus, setFormStatus] = useState<FormStatus>({ status: 'idle', message: '' });
+  const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
+  const [statusMessage, setStatusMessage] = useState('');
   const tickingRef = useRef(false);
 
   useEffect(() => {
@@ -48,37 +49,61 @@ export default function HomePage() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleFormChange = (field: keyof FormData, value: string) => {
+  const handleFormChange = (field: keyof InquiryFormData, value: string) => {
     setFormData((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`New inquiry from ${formData.name}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    window.location.href = `mailto:official.jgix@gmail.com?subject=${subject}&body=${body}`;
-    setFormStatus({ status: 'success', message: 'Your email app should open with the message ready to send.' });
-    setFormData(initialFormData);
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const description = formData.description.trim();
+
+    if (name.length < 2 || !email || !formData.service || description.length < 10) {
+      setStatusMessage('Please complete the required fields with valid details before preparing your email.');
+      return;
+    }
+
+    const subject = encodeURIComponent(`JGIX project enquiry - ${formData.service.trim()}`);
+    const body = encodeURIComponent(
+      [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Company or organization: ${formData.organization.trim() || 'Not provided'}`,
+        `Service required: ${formData.service.trim()}`,
+        `Budget: ${formData.budget.trim() || 'Not provided'}`,
+        '',
+        'Project description:',
+        description,
+      ].join('\n')
+    );
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    setStatusMessage(
+      'Your email app should open with a draft. Review the details and press Send; this website does not send the enquiry itself.'
+    );
   };
 
   return (
     <main className="relative overflow-hidden">
-      <div className="page-bottom-embellish absolute inset-x-0 bottom-0 h-72 pointer-events-none" />
-      <div className="page-vignette absolute inset-0 pointer-events-none" />
       <NavBar scrolled={scrolled} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
       <HeroSection scrollY={scrollY} />
       <StatsGrid />
       <AboutSection />
       <ServicesSection />
       <CoreValuesSection />
+      <ProductsSection />
       <WorkSection />
+      <ProcessSection />
       <CtaSection />
-      <ContactSection formData={formData} onChange={handleFormChange} onSubmit={handleSubmit} status={formStatus} />
+      <ContactSection
+        formData={formData}
+        onChange={handleFormChange}
+        onSubmit={handleSubmit}
+        statusMessage={statusMessage}
+      />
       <Footer />
     </main>
   );

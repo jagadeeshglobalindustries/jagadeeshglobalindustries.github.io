@@ -40,7 +40,7 @@ export function NavBar({ scrolled, mobileMenuOpen, setMobileMenuOpen }: NavBarPr
               <div className="text-xl font-display font-bold bg-gradient-to-r from-amber-200 to-amber-100 bg-clip-text text-transparent">
                 JGIX
               </div>
-              <div className="text-xs text-amber-300/60 font-light">Digital Services</div>
+              <div className="text-xs text-amber-300/60 font-light">Premium Ventures</div>
             </div>
           </motion.div>
 
@@ -57,9 +57,11 @@ export function NavBar({ scrolled, mobileMenuOpen, setMobileMenuOpen }: NavBarPr
           </div>
 
           <button
+            type="button"
             className="md:hidden inline-flex items-center justify-center p-3 rounded-2xl border border-slate-700 bg-slate-900/80 text-slate-100 hover:bg-slate-800 transition"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -71,12 +73,12 @@ export function NavBar({ scrolled, mobileMenuOpen, setMobileMenuOpen }: NavBarPr
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Partner With Us
+            Start a Project
           </motion.a>
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 rounded-3xl border border-slate-800/70 bg-slate-950/95 backdrop-blur-xl p-4 space-y-3">
+          <div id="mobile-navigation" className="md:hidden mt-4 rounded-3xl border border-slate-800/70 bg-slate-950/95 backdrop-blur-xl p-4 space-y-3">
             {navLinks.map((item) => (
               <a
                 key={item.label}
@@ -92,7 +94,7 @@ export function NavBar({ scrolled, mobileMenuOpen, setMobileMenuOpen }: NavBarPr
               className="block text-center btn-luxury btn-sparkle"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Partner With Us
+              Start a Project
             </a>
           </div>
         )}

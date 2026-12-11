@@ -1,4 +1,4 @@
-# robots.txt for JGIX Global
+# Robots directives for the JGIX website
 User-agent: *
 Allow: /
 

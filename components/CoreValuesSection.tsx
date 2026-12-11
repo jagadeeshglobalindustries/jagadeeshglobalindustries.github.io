@@ -1,39 +1,32 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { coreValues } from '@/lib/siteData';
+import { workPrinciples } from '@/lib/siteData';
 
 export function CoreValuesSection() {
   return (
-    <section id="values" className="py-32 bg-slate-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <span className="badge-luxury">Our Foundation</span>
-          <h2 className="text-5xl md:text-6xl font-display font-bold mt-6">
-            Core <span className="gradient-text">Values</span>
+    <section className="bg-slate-950 py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 max-w-2xl">
+          <span className="badge-luxury">How we approach the work</span>
+          <h2 className="mt-6 text-3xl font-semibold text-white sm:text-4xl">
+            Thoughtful work, <span className="gradient-text">without the guesswork.</span>
           </h2>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-          {coreValues.map((value, i) => {
-            const Icon = value.icon;
-            return (
-              <motion.div
-                key={value.title}
-                className="premium-panel p-8 text-center card-hover fade-in-section"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-amber-400/20 to-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <Icon className="w-8 h-8 text-amber-300" />
-                </div>
-                <h3 className="text-2xl font-display font-semibold mb-3">{value.title}</h3>
-                <p className="text-slate-400 font-light">{value.description}</p>
-              </motion.div>
-            );
-          })}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {workPrinciples.map((principle, index) => (
+            <motion.article
+              key={principle.title}
+              className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-6"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="mb-3 text-lg font-semibold text-amber-200">{principle.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-400">{principle.description}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,84 +1,69 @@
-'use client';
-
 import Image from 'next/image';
-import { socialLinks, footerGroups } from '@/lib/siteData';
+import { contactEmail, siteUrl } from '@/lib/siteData';
+
+const serviceLinks = [
+  'Website Development',
+  'Software Development',
+  'Python Automation',
+  'AI Chatbot Development',
+  'Technical Consulting',
+];
 
 export function Footer() {
   return (
-    <footer className="py-16 bg-gradient-to-t from-royal-950 via-slate-950 to-slate-900 bg-royal-sheen border-t border-amber-500/10 overflow-hidden">
-      <div className="absolute inset-0 opacity-10 bg-royal-sheen pointer-events-none"></div>
-      <div className="footer-glitter absolute inset-0 pointer-events-none"></div>
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
+    <footer className="border-t border-slate-800 bg-slate-950 py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-slate-950/5">
-                <Image
-                  src="/230720207.png"
-                  alt="JGIX logo"
-                  width={40}
-                  height={40}
-                  className="object-cover"
-                />
-              </div>
-              <span className="text-lg font-display font-bold gradient-text">JGIX</span>
-            </div>
-            <p className="text-slate-400 text-sm leading-relaxed font-light">
-              Practical digital solutions—automation, websites, integrations, and support built for real business results.
-            </p>
-            <p className="text-slate-500 text-xs leading-relaxed font-light mt-3">
-              JGIX is the brand of Jagadeesh Global Industries.
+            <a href="#top" className="mb-4 inline-flex items-center gap-3" aria-label="JGIX, back to top">
+              <Image
+                src="/230720207.png"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-lg object-cover"
+              />
+              <span className="text-xl font-bold tracking-wide text-white">JGIX</span>
+            </a>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+              Jagadeesh Global Industries provides technology services and develops its own digital product ideas.
+              Build. Automate. Scale.
             </p>
           </div>
 
-          {footerGroups.map((group) => (
-            <div key={group.title}>
-              <h4 className="font-semibold text-white mb-4 uppercase text-sm tracking-wider">{group.title}</h4>
-              <ul className="space-y-3">
-                {group.items.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noreferrer' : undefined}
-                      className="text-slate-400 hover:text-amber-300 transition-colors font-light text-sm"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div>
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Explore</h2>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li><a className="hover:text-amber-200" href="#about">About JGIX</a></li>
+              <li><a className="hover:text-amber-200" href="#products">Products &amp; Ventures</a></li>
+              <li><a className="hover:text-amber-200" href="#process">How We Work</a></li>
+              <li><a className="hover:text-amber-200" href="#work">Portfolio</a></li>
+            </ul>
+          </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4 uppercase text-sm tracking-wider">Connect</h4>
-            <div className="flex gap-4">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="footer-icon w-10 h-10 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-400 hover:text-amber-300 transition-all flex items-center justify-center"
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
+            <ul className="space-y-3 text-sm text-slate-400">
+              {serviceLinks.map((service) => (
+                <li key={service}><a className="hover:text-amber-200" href="#services">{service}</a></li>
               ))}
-            </div>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
+            <a className="break-all text-sm text-slate-300 hover:text-amber-200" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+            <a className="mt-3 block break-all text-sm text-slate-400 hover:text-amber-200" href={siteUrl}>
+              {siteUrl}
+            </a>
           </div>
         </div>
 
-        <div className="divider-luxury my-8"></div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <p className="text-slate-500 text-sm font-light">© {new Date().getFullYear()} JGIX — Jagadeesh Global Industries. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#services" className="footer-link text-slate-500 text-sm transition-all duration-300 font-light">Services</a>
-            <a href="#work" className="footer-link text-slate-500 text-sm transition-all duration-300 font-light">Work</a>
-            <a href="#contact" className="footer-link text-slate-500 text-sm transition-all duration-300 font-light">Contact</a>
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} JGIX — Jagadeesh Global Industries.</p>
+          <p>Build. Automate. Scale.</p>
         </div>
       </div>
     </footer>
