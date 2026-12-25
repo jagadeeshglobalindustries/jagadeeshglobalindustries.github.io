@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FitForge Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --heading: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --code-bg: #f3f4f6;
+      --link: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+    h1, h2 {
+      color: var(--heading);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    p, ul {
+      margin: 0 0 1rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    strong {
+      color: var(--heading);
+    }
+    code {
+      background: var(--code-bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.95em;
+      word-break: break-word;
+    }
+    .effective-date {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 16px 12px 24px;
+      }
+      .card {
+        padding: 20px 16px;
+        border-radius: 10px;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { max-width: none; padding: 0; }
+      .card { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <h1>FitForge Privacy Policy</h1>
+      <p class="effective-date"><strong>Effective date:</strong> December 25, 2026</p>
+      <p>FitForge ("we", "our", or "the app") is a fitness and workout tracking application. This policy explains what information the app handles, how it is used, and the choices available to you.</p>
+
+      <h2>Summary</h2>
+      <ul>
+        <li>FitForge has no account system, no FitForge backend, no analytics SDK, and no advertising SDK.</li>
+        <li>Your fitness data is stored locally on your device unless you choose to export/share it.</li>
+        <li>Android Auto Backup/device transfer is disabled by the app; use manual JSON export/import to move your data.</li>
+        <li>Health Connect access is optional and controlled by Android permission prompts.</li>
+      </ul>
+
+      <h2>Information stored locally on your device</h2>
+      <p>FitForge stores the following information on-device in local app storage (AsyncStorage) so the app can work offline:</p>
+      <ul>
+        <li><strong>Profile and preferences:</strong> name, training goal, language, voice preference, onboarding status, and streak/freeze settings.</li>
+        <li><strong>Fitness profile:</strong> age, height, weight, target weight (if provided), primary goal, experience level, activity level, equipment access, workout days per week, preferred workout duration, limitations, and exercises to avoid.</li>
+        <li><strong>Workout data:</strong> workout sessions (including plan/title, start/end time, exercises, sets/reps/weight/rest/done status), workout feedback, custom plans, and personal records.</li>
+        <li><strong>Activity and health-related tracking you enter or sync:</strong> cardio sessions (activity, start/end time, duration, distance, calories), body measurements (date/weight/chest/waist/hips), daily steps and step history/goal, water logs and hydration settings, and challenge progress.</li>
+        <li><strong>App settings:</strong> notification/reminder preferences and Health Connect sync-related state used by the app.</li>
+      </ul>
+      <p>FitForge does not upload this local data to a FitForge server.</p>
+
+      <h2>Health Connect (optional)</h2>
+      <p>With your explicit permission, FitForge can read from Android Health Connect. When you connect in Device Connections, FitForge requests read permissions only. Read data is used to display information in the app and is not uploaded to a FitForge server.</p>
+      <ul>
+        <li>Steps (<code>READ_STEPS</code>) to show daily and recent step totals in the app.</li>
+        <li>Weight (<code>READ_WEIGHT</code>) to show the latest Health Connect weight in the app (read-only). FitForge does not automatically import Health Connect weight into your body measurements.</li>
+        <li>Distance (<code>READ_DISTANCE</code>) to read distance records when needed for supported export flows (for example, to avoid duplicate cardio distance exports).</li>
+        <li>Exercise sessions (<code>READ_EXERCISE</code>) to show recent exercise activity in the app and to avoid duplicate exports.</li>
+      </ul>
+      <p>With your explicit permission and action, FitForge can write to Android Health Connect. Write permissions are requested only when you choose to export FitForge sessions, and only for the data needed for that export.</p>
+      <ul>
+        <li>Exercise sessions (<code>WRITE_EXERCISE</code>) when you choose to export FitForge workouts/cardio sessions.</li>
+        <li>Distance (<code>WRITE_DISTANCE</code>) when you choose to export cardio sessions that include distance.</li>
+      </ul>
+      <p>Health Connect data is used only for the fitness features you request in the app (display, sync, and export). FitForge does not sell Health Connect data, does not use it for advertising, and does not use it for cross-app tracking. FitForge does not share Health Connect data with third parties. You can deny or revoke access at any time in Android Health Connect settings.</p>
+
+      <h2>Notifications</h2>
+      <p>If you enable reminders, FitForge can schedule local notifications on your device for water and workout reminders. Notification permission (<code>POST_NOTIFICATIONS</code> on supported Android versions) is requested only when needed for reminders. Notification schedules and preferences are stored locally on your device. FitForge does not use push-notification marketing services.</p>
+
+      <h2>Backup, export, import, and sharing (user-initiated)</h2>
+      <p>FitForge lets you create a local JSON backup of your app data. When you choose <strong>Export backup</strong>, the app creates a backup file and opens the Android share sheet; you choose where to send/save it. The backup may include the personal and fitness data listed above (profile, workouts, measurements, steps, hydration, cardio, settings, and related records).</p>
+      <p>When you choose <strong>Import backup</strong>, FitForge reads the JSON backup you provide and replaces current local app data with the imported data (after validation/migration). Only use backups you trust.</p>
+      <p>FitForge does not automatically upload backups. You should export a backup before uninstalling the app or changing devices, because local app data is not automatically backed up by FitForge.</p>
+
+      <h2>Android Auto Backup and device transfer</h2>
+      <p>Android Auto Backup and Android app data backup/device-transfer participation are disabled by FitForge (<code>android:allowBackup="false"</code>, with restrictive backup/data-extraction rules as defense-in-depth). FitForge does not rely on Android system backup to preserve your local fitness data. Use the in-app manual JSON export/import feature to back up or move your data.</p>
+
+      <h2>Data deletion and retention</h2>
+      <ul>
+        <li>Local FitForge data remains on your device until you delete it.</li>
+        <li>You can delete local app data using <strong>Clear local data</strong> in the Profile screen (this removes the app's stored local state on the device).</li>
+        <li>You can also remove local app data by clearing app storage or uninstalling the app.</li>
+        <li>If you exported/shared backups, copies you saved or shared outside the app must be deleted by you where they are stored.</li>
+        <li>If an older app version or Android system previously included FitForge data in a device backup, manage/remove those backups through your Android/Google backup settings.</li>
+      </ul>
+
+      <h2>Data sharing</h2>
+      <p>FitForge does not sell personal data. FitForge does not share your data with a FitForge backend or advertisers. Data leaves the device only when you explicitly export/share a backup or when you grant Health Connect access for the requested read/write operations.</p>
+
+      <h2>Security</h2>
+      <p>FitForge uses platform-provided local storage and Android system features. No method of storage or transfer is perfect; protect your device, backups, and shared export files.</p>
+
+      <h2>Children's privacy</h2>
+      <p>FitForge is intended for a general audience and is not directed to children under 13. FitForge does not knowingly collect personal information from children through a FitForge server.</p>
+
+      <h2>Changes</h2>
+      <p>We may update this policy as app features or legal requirements change. The effective date will be revised when changes are made.</p>
+
+      <h2>Contact</h2>
+      <p>Developer: jgix<br>Email: official.jgix@gmail.com</p>
+    </article>
+  </main>
+</body>
+</html>
